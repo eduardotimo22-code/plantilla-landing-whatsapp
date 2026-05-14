@@ -1,0 +1,30 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno y secretos
+.env
+.env.*
+*.env
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Imágenes del cliente (cada proyecto agrega las suyas)
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.ico
+!favicon.ico
+
+# IDE
+.vscode/
+.idea/
+*.suo
+*.user
+
+# Vercel
+.vercel/

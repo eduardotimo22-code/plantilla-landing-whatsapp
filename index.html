@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">Cargando...</title>
+  <meta name="description" id="page-desc" content="" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Colores de marca — inyectados por app.js desde CONFIG -->
+  <style id="brand-vars"></style>
+</head>
+<body>
+
+<!-- ============================================================
+     HEADER
+============================================================ -->
+<header id="header">
+  <div class="container">
+    <div class="header-inner">
+
+      <a href="#inicio" class="logo" id="logo-link" aria-label="Inicio">
+        <img id="logo-img" src="" alt="Logo" class="logo-img" />
+        <div>
+          <span class="logo-text" id="logo-nombre"></span>
+          <span class="logo-sub"  id="logo-sub"></span>
+        </div>
+      </a>
+
+      <nav id="nav-menu" class="nav-links" role="navigation" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#promos">Promos</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#armar-pedido">Hacer pedido</a>
+        <a href="#contacto">Contacto</a>
+        <a id="nav-wa-btn" href="#" target="_blank" rel="noopener noreferrer"
+           class="btn-header js-wa-intercept">
+          📲 Pedir ahora
+        </a>
+      </nav>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+
+    </div>
+  </div>
+</header>
+
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="inicio">
+  <div class="container">
+    <div class="hero-grid">
+
+      <div class="hero-copy">
+        <p class="eyebrow" id="hero-ciudad"></p>
+        <h1 id="hero-nombre"></h1>
+        <p class="hero-tagline" id="hero-tagline"></p>
+
+        <!-- Promo destacada — renderizada por app.js -->
+        <div id="hero-promo-container"></div>
+
+        <!-- Trust badges — renderizados por app.js -->
+        <div class="trust-row" id="trust-row"></div>
+      </div>
+
+      <div class="hero-visual">
+        <img id="hero-img" src="" alt="" class="hero-mascot" />
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     GALERÍA
+============================================================ -->
+<section id="galeria" style="padding:2rem 0;background:var(--charcoal);overflow:hidden;">
+  <p style="text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:1rem;">
+    👉 Desliza para ver más
+  </p>
+  <div id="galeria-scroll" style="display:flex;gap:.9rem;overflow-x:auto;padding:0 1.25rem 1rem;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.2) transparent;scroll-snap-type:x mandatory;"></div>
+</section>
+
+
+<!-- ============================================================
+     PROMOCIONES
+============================================================ -->
+<section id="promos">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Ofertas especiales</p>
+      <h2>Promos del día</h2>
+      <p>Combos listos para pedir — sin complicaciones</p>
+    </div>
+    <div class="promos-grid" id="promos-grid"></div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CATÁLOGO COMPLETO
+============================================================ -->
+<section id="catalogo">
+  <div class="container">
+
+    <div class="section-heading">
+      <p class="eyebrow">Todo el catálogo</p>
+      <h2 id="catalogo-titulo">Elige tu producto</h2>
+      <p id="catalogo-subtitulo"></p>
+    </div>
+
+    <!-- Tabs — renderizados por app.js -->
+    <div class="menu-tabs" id="menu-tabs" role="tablist" aria-label="Categorías"></div>
+
+    <!-- Panels — renderizados por app.js -->
+    <div id="menu-panels"></div>
+
+    <!-- Extras info bar — renderizada por app.js -->
+    <div id="extras-info-bar"></div>
+
+  </div>
+</section>
+
+
+<!-- ============================================================
+     ARMADOR DE PEDIDO
+============================================================ -->
+<section id="armar-pedido">
+  <div class="container">
+
+    <div class="section-heading">
+      <p class="eyebrow">¡A tu gusto!</p>
+      <h2>Arma tu pedido</h2>
+      <p>Personaliza, agrega extras y envíanos tu pedido por WhatsApp</p>
+    </div>
+
+    <div class="builder-layout">
+
+      <div class="builder-controls">
+
+        <div class="builder-step">
+          <div class="step-header">
+            <span class="step-number">1</span>
+            <span class="step-label" id="step1-label">¿Qué quieres?</span>
+          </div>
+          <select id="pizza-select" aria-label="Selecciona un producto">
+            <option value="">Elige una opción...</option>
+          </select>
+        </div>
+
+        <!-- Step 2: Variante (tamaño u otra variante) — renderizado por app.js si aplica -->
+        <div id="step-variante" class="builder-step"></div>
+
+        <!-- Step 3: Extras — renderizados por app.js -->
+        <div id="step-extras" class="builder-step"></div>
+
+        <!-- Step 4: Dirección — visible solo si CONFIG.tieneEntrega = true -->
+        <div id="step-address" class="builder-step hidden">
+          <div class="step-header">
+            <span class="step-number">📍</span>
+            <span class="step-label">Dirección de entrega</span>
+          </div>
+          <input type="text" id="order-address"
+            placeholder="Calle, número, colonia... ej: Av. Principal 45, Col. Centro"
+            aria-label="Dirección de entrega"
+            autocomplete="street-address" />
+        </div>
+
+        <div class="builder-step">
+          <div class="step-header">
+            <span class="step-number" id="step-notes-num">4</span>
+            <span class="step-label">Notas especiales (opcional)</span>
+          </div>
+          <textarea id="order-notes"
+            placeholder="Ej: sin picante, instrucciones de entrega..."
+            aria-label="Notas para tu pedido"></textarea>
+        </div>
+
+        <!-- Agregar al carrito -->
+        <div class="builder-step">
+          <button id="add-to-cart-btn" class="btn-add-cart" disabled>
+            ➕ Agregar al pedido
+          </button>
+        </div>
+
+      </div>
+
+      <div class="order-summary">
+        <div class="summary-card">
+          <h3>Tu pedido 🛒</h3>
+
+          <div id="summary-empty" class="summary-empty">
+            <span class="emoji">🛍️</span>
+            Selecciona un producto para comenzar tu pedido
+          </div>
+
+          <div id="summary-content" class="hidden">
+            <!-- Items del carrito -->
+            <div id="cart-items-list"></div>
+
+            <div class="summary-total-row">
+              <span class="summary-total-label">Total</span>
+              <span id="summary-total-price">$0</span>
+            </div>
+
+            <button id="send-whatsapp-btn" class="btn-wa mt-2" disabled aria-label="Enviar pedido por WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Enviar pedido por WhatsApp
+            </button>
+
+            <button id="clear-order-btn" class="btn-clear mt-1" aria-label="Limpiar pedido">
+              ✕ Limpiar pedido
+            </button>
+
+            <p class="summary-send-note">Se abrirá WhatsApp con tu pedido listo para confirmar</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================================================
+     CONTACTO / FOOTER
+============================================================ -->
+<section id="contacto">
+  <div class="container">
+    <div class="contact-grid">
+
+      <div>
+        <h3 class="contact-brand-name font-heading" id="footer-nombre"></h3>
+        <p class="contact-brand-sub" id="footer-sub"></p>
+        <p style="font-size:.9rem;color:rgba(255,255,255,.60);max-width:280px;line-height:1.6;" id="footer-desc"></p>
+      </div>
+
+      <div>
+        <h4>Escríbenos</h4>
+        <div id="footer-wa-links"></div>
+      </div>
+
+      <div>
+        <h4>Información</h4>
+        <div id="footer-info"></div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p id="footer-copy"></p>
+    </div>
+  </div>
+</section>
+
+
+<!-- BOTÓN FLOTANTE WHATSAPP -->
+<a id="wa-float" href="#" class="whatsapp-float js-wa-intercept"
+   target="_blank" rel="noopener noreferrer" aria-label="Pedir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  Pedir ahora
+</a>
+
+
+<!-- ============================================================
+     MODAL — Captura de leads
+============================================================ -->
+<div id="lead-modal-overlay" class="lead-overlay hidden" aria-modal="true" role="dialog" aria-labelledby="lead-modal-title">
+  <div class="lead-modal">
+    <button class="lead-close" id="lead-close-btn" aria-label="Cerrar">✕</button>
+    <div class="lead-icon">🎁</div>
+    <h3 class="lead-title" id="lead-modal-title">¿Quieres promos secretas?</h3>
+    <p class="lead-subtitle">Deja tus datos y recibe ofertas especiales antes que nadie 🤫</p>
+
+    <form id="lead-form" class="lead-form" novalidate>
+      <div class="lead-field">
+        <label for="lead-nombre">Nombre</label>
+        <input type="text" id="lead-nombre" placeholder="Tu nombre" autocomplete="name" />
+      </div>
+      <div class="lead-field">
+        <label for="lead-numero">Número de WhatsApp</label>
+        <input type="tel" id="lead-numero" placeholder="987 123 4567" autocomplete="tel" inputmode="numeric" />
+      </div>
+      <div class="lead-field">
+        <label for="lead-correo">Correo electrónico</label>
+        <input type="email" id="lead-correo" placeholder="tucorreo@email.com" autocomplete="email" />
+      </div>
+      <button type="submit" class="btn-lead-submit">¡Sí, quiero mis promos! 🎉</button>
+      <button type="button" id="lead-skip-btn" class="btn-lead-skip">No gracias, por ahora no</button>
+    </form>
+
+    <!-- Paso 2: Dirección (si omiten el formulario y CONFIG.tieneEntrega) -->
+    <div id="lead-delivery" class="hidden">
+      <div class="lead-icon">🛵</div>
+      <h3 class="lead-title">¿A dónde te llevamos?</h3>
+      <p class="lead-subtitle">Solo dinos tu dirección para coordinar la entrega 📍</p>
+      <div class="lead-field" style="margin-top:1.1rem">
+        <label for="lead-direccion-skip">Dirección de entrega</label>
+        <input type="text" id="lead-direccion-skip" placeholder="Calle, número, colonia..." autocomplete="street-address" />
+        <label class="lead-pickup-check">
+          <input type="checkbox" id="lead-pickup-skip" />
+          <span>Prefiero recoger en el local</span>
+        </label>
+      </div>
+      <button type="button" id="lead-delivery-btn" class="btn-lead-submit">
+        Continuar a WhatsApp
+      </button>
+      <button type="button" id="lead-delivery-skip-btn" class="btn-lead-skip">
+        Continuar sin dirección
+      </button>
+    </div>
+
+    <div id="lead-success" class="lead-success hidden">
+      <div class="lead-success-icon">✅</div>
+      <p class="lead-success-title">¡Listo, ya quedaste registrado!</p>
+      <p class="lead-success-sub" id="lead-success-sub">Te enviaremos promos y ofertas especiales muy pronto 😊</p>
+    </div>
+  </div>
+</div>
+
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
